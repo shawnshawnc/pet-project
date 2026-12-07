@@ -17,7 +17,7 @@ def clear():
 
 class Pet:
 
-    def __init__(self, name, xp = 0, food = 50, level = 0, love = 0, hp = 100, tired = 10, multi = 1, money = 0):
+    def __init__(self, name, xp = 0, food = 50, level = 0, love = 0, hp = 100, tired = 10, multi = 1, money = 1000):
         self.name = name
         self.xp = xp
         self.food = food
@@ -87,11 +87,31 @@ class Pet:
             print("Your pet is too hungry to go on a walk.")
         clear()
 
+    def sleep(self):
+        if self.food >= 5:
+            self.food -= 5
+            self.tired -= 20
+            if self.tired <= 0:
+                self.tired = 0
+            print("Succesfully Slept")
+        else:
+            print("Failed to Sleep")
 
-petname = input("What would you like to name your cat? ")
+petname = input("What would you like to name your pet? ")
 pet = Pet(petname)
 
-print(pet.food)
 
-#while True:
-#    print(f"{petname.title()}: Food - {cat.food}")
+while True:
+    print(f"{petname.title()}: Food - {pet.food} Level - {pet.level} XP - {pet.xp} Love - {pet.love} Health - {pet.hp} Tired - {pet.tired} Money - {pet.money}")
+    action = int(input("What would you like to do? | 1 For Work | 2 for Feed | 3 For Walk | 4 For Sleep |"))
+    if action == 1:
+        pet.work()
+    if action == 2:
+        pet.feed()
+    if action == 3:
+        pet.walk()
+    if action == 4:
+        pet.sleep()
+    if pet.xp >= 100:
+        pet.xp = 0
+        pet.level += 1
