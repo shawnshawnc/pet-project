@@ -16,6 +16,7 @@ def clear():
     os.system("cls" if os.name == "nt" else "clear")
 
 class Pet:
+
     def __init__(self, name, xp = 0, food = 50, level = 0, love = 0, hp = 100, tired = 10, multi = 1, money = 0):
         self.name = name
         self.xp = xp
@@ -74,11 +75,6 @@ class Pet:
         else:
             print("Unsucessful, you do not have enough money.")
 
-          
-            
-        
-
-
     def walk(self):
         if self.food >= 10:
             print("Going on a walk.")
@@ -91,8 +87,11 @@ class Pet:
             print("Your pet is too hungry to go on a walk.")
         clear()
 
-    
-cat = Pet("cat")
-cat.work()
-cat.feed()
 
+petname = input("What would you like to name your cat? ")
+pet = Pet(petname)
+
+print(pet.food)
+
+#while True:
+#    print(f"{petname.title()}: Food - {cat.food}")
