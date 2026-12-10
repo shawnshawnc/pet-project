@@ -100,7 +100,6 @@ class Pet:
 petname = input("What would you like to name your pet? ")
 pet = Pet(petname)
 
-
 while True:
     print(f"{petname.title()}: Food - {pet.food} Level - {pet.level} XP - {pet.xp} Love - {pet.love} Health - {pet.hp} Tired - {pet.tired} Money - {pet.money}")
     action = int(input("What would you like to do? | 1 For Work | 2 for Feed | 3 For Walk | 4 For Sleep |"))
@@ -115,3 +114,4 @@ while True:
     if pet.xp >= 100:
         pet.xp = 0
         pet.level += 1
+    clear()
