@@ -1,4 +1,6 @@
 import tkinter as tk
+from tkinter import *
+window = Tk()
 import random
 
 
@@ -21,30 +23,9 @@ class Pet:
 
     def work(self):
         while True:
-            print("If it's a puddle, mop. If it's a bomb, skip.")
+            intructlabel = tk.Label(window, text = "If it's a puddle, mop. If it's a bomb, skip.", font = ("Arial", 18))
+            intructlabel.pack()
             mopbomb = random.choice(mop)
-            print(mopbomb)
-            work = input("Mop or skip? ")
-            if work.lower() == "mop" and mopbomb == "puddle":
-                print("Sucess")
-                con = input("Would you like to keep working? Y or N: ")
-                self.love -= 5
-                self.money += 5
-
-            if work.lower() == "skip" and mopbomb == "bomb":
-                print("Sucess")
-                con = input("Would you like to keep working? Y or N: ")
-                self.love -= 5
-                self.money += 5
-            
-            else:
-                print("You failed.")
-                self.love -= 5
-                self.money -= 10
-                con = input("Would you like to keep working? Y or N: ")
-
-            if con.lower() == "n":
-                break
 
 
     def feed(self):
@@ -91,23 +72,38 @@ petname = input("What do you want your pet to be called? ")
 pet = Pet(petname)
 
 
-
-
-
+def checkbutton(name):
+    if name == "work":
+        pet.work()
+    if name == "feed":
+        pet.feed()
+    if name == "walk":
+        pet.walk
+    if name == "sleep":
+        pet.sleep
 
 
 
 while True:
     window = tk.Tk()
     window.geometry("750x500")
-    labelpet = tk.Label(window, text=f"This is your pet {petname}!", font=("Arial", 20))
-    labelstats = tk.Label(window, text = f"{petname.title()}: Food - {pet.food} Level - {pet.level} XP - {pet.xp} Love - {pet.love} Health - {pet.hp} Tired - {pet.tired} Money - {pet.money}", font = ("Arial", 12))
-    if True:
-        quitbutton = tk.Button(window, text="Quit", command=window.destroy)
+    labelpetname = tk.Label(window, text=f"This is your pet {petname}!", font=("Arial", 20))
+    labelstats = tk.Label(window, text = f"Food - {pet.food} Level - {pet.level} XP - {pet.xp} Love - {pet.love} Health - {pet.hp} Tired - {pet.tired} Money - {pet.money}", font = ("Arial", 12))
+    buttonwork = tk.Button(window, text = "Work", command = lambda: checkbutton("work"))
+    buttonfeed = tk.Button(window, text = "Feed", command = lambda: checkbutton("feed"))
+    buttonwalk = tk.Button(window, text = "Walk", command = lambda: checkbutton("walk"))
+    buttonsleep = tk.Button(window, text = "Sleep", command = lambda: checkbutton("sleep"))
 
+    labelstats.grid(row = 0, column=5)
+    buttonwork.grid(row = 5, column = 5)
+    buttonfeed.grid(row = 5, column = 5)
+    buttonwalk.grid(row = 5, column = 5)
+    buttonsleep.grid(row = 5, column = 5)
 
-
-    quitbutton.pack()
+    buttonwork.pack(side = "left", padx = 10)
+    #buttonfeed.pack(side = "left", padx = 10)
+    #buttonwalk.pack(side = "left", padx = 10)
+    #buttonsleep.pack(side = "left", padx = 10)
     labelstats.pack()
-    labelpet.pack()
+    labelpetname.pack()
     window.mainloop()
