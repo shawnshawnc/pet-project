@@ -22,51 +22,33 @@ class Pet:
         self.money = money
 
     def work(self):
-        while True:
-            intructlabel = tk.Label(window, text = "If it's a puddle, mop. If it's a bomb, skip.", font = ("Arial", 18))
-            intructlabel.pack()
-            mopbomb = random.choice(mop)
+        self.love -= 5
+        self.money += 5
+
 
 
     def feed(self):
-        con = True
-        if self.food >= 100:
-            print("Unsucessful, your pet is full.")
-            con = False
-
-        if self.money >= 5 and con == True:
-            self.money -= 5
-            self.food += 10
-            self.love += 10
-            print("Successfully fed.")
-            self.xp = 10 * self.multi
-            if self.food > 100:
-                self.food = 100
-
-        else:
-            print("Unsucessful, you do not have enough money.")
+        self.money -= 5
+        self.food += 10
+        self.love += 10
+        self.xp = 10 * self.multi
+        if self.food > 100:
+            self.food = 100
 
     def walk(self):
-        if self.food >= 10:
-            print("Going on a walk.")
-            self.food -= 10
-            self.love += 10
-            self.xp = 10 * self.multi
-            print(f"Sucessful")
-            print(self.love, self.food)
-        else:
-            print("Your pet is too hungry to go on a walk.")
+        self.food -= 10
+        self.love += 10
+        self.xp = 10 * self.multi
+
+
 
 
     def sleep(self):
-        if self.food >= 5:
-            self.food -= 5
-            self.tired -= 20
-            if self.tired <= 0:
-                self.tired = 0
-            print("Succesfully Slept")
-        else:
-            print("Failed to Sleep")
+
+        self.food -= 5
+        self.tired -= 20
+        if self.tired <= 0:
+            self.tired = 0
 
 petname = input("What do you want your pet to be called? ")
 pet = Pet(petname)
@@ -85,25 +67,25 @@ def checkbutton(name):
 
 
 while True:
+    
     window = tk.Tk()
     window.geometry("750x500")
     labelpetname = tk.Label(window, text=f"This is your pet {petname}!", font=("Arial", 20))
-    labelstats = tk.Label(window, text = f"Food - {pet.food} Level - {pet.level} XP - {pet.xp} Love - {pet.love} Health - {pet.hp} Tired - {pet.tired} Money - {pet.money}", font = ("Arial", 12))
+    labelstats = tk.Label(window, text = f"{petname.title()}: Food - {pet.food} Level - {pet.level} XP - {pet.xp} Love - {pet.love} Health - {pet.hp} Tired - {pet.tired} Money - {pet.money}", font = ("Arial", 12))
+    
     buttonwork = tk.Button(window, text = "Work", command = lambda: checkbutton("work"))
+    buttonwork.grid(row = 20, column = 20)
+    
     buttonfeed = tk.Button(window, text = "Feed", command = lambda: checkbutton("feed"))
+    buttonfeed.grid(row = 20, column = 40)
+    
     buttonwalk = tk.Button(window, text = "Walk", command = lambda: checkbutton("walk"))
+    buttonwalk.grid(row = 20, column = 60)
+    
     buttonsleep = tk.Button(window, text = "Sleep", command = lambda: checkbutton("sleep"))
+    buttonsleep.grid(row = 20, column = 80)
 
-    labelstats.grid(row = 0, column=5)
-    buttonwork.grid(row = 5, column = 5)
-    buttonfeed.grid(row = 5, column = 5)
-    buttonwalk.grid(row = 5, column = 5)
-    buttonsleep.grid(row = 5, column = 5)
 
-    buttonwork.pack(side = "left", padx = 10)
-    #buttonfeed.pack(side = "left", padx = 10)
-    #buttonwalk.pack(side = "left", padx = 10)
-    #buttonsleep.pack(side = "left", padx = 10)
-    labelstats.pack()
-    labelpetname.pack()
+    labelstats.grid(row = 0, column = 50)
+    labelpetname.grid(row = 1, column = 50)
     window.mainloop()
